@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is an index of the functions but not a value of either sequence.",
+      "clause": "complementary-pairs",
+      "conclusion": "Every admissible complementary pair is included in the target.",
+      "definitions": "StrictMono gives the increasing enumerations. Positive ranges, disjointness and coverage express complementary sequences as defined in §1, p. 2.",
+      "dependencies": "Mathlib StrictMono and natural numbers.",
+      "hypotheses": "The two sequences in each pair enumerate the positive integers exactly once between them.",
+      "nonvacuity": "The pinned upstream block construction realizes both offset-zero and offset-five solutions.",
+      "quantifiers": "Each of the two pairs consists of functions indexed over every natural number. Disjointness holds for every pair of indices, and coverage holds for every positive integer.",
+      "scope_and_credit": "Kimberling and Moses, §1, p. 2, define complementary sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The defining recurrence at n=0 forces a₀=2 and â₀=7.",
+      "clause": "zero-index-and-initial-value",
+      "conclusion": "Both initial conditions of the compared solutions are retained.",
+      "definitions": "A natural-number function has index zero, and b_zero imposes b(0)=1.",
+      "dependencies": "The natural number index and the b_zero field of Solution.",
+      "hypotheses": "The section 4 heading fixes b₀=1 for the offset family, and section 3 specifies the same initial value for the base equation.",
+      "nonvacuity": "Both solutions exist by the pinned block construction.",
+      "quantifiers": "Both offset-zero and offset-five instances carry the condition on their respective b functions.",
+      "scope_and_credit": "Kimberling and Moses, §3 p. 5 and §4 heading p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence includes n=0 and both advanced subscript terms.",
+      "clause": "fixed-offset-equations",
+      "conclusion": "The same pair of recurrences as the printed conjecture is imposed.",
+      "definitions": "The offset c occurs in the recurrence a(n)=b(2n)+b(4n)+c.",
+      "dependencies": "The equation field of Solution and natural number operations.",
+      "hypotheses": "The two Solution instances fix c to 0 and 5 respectively. The displayed equations in Conjecture 16 determine both offsets.",
+      "nonvacuity": "The pinned module constructs solutions at each of these offsets and proves their uniqueness.",
+      "quantifiers": "The equation holds at every natural n for each of the two pairs.",
+      "scope_and_credit": "Kimberling and Moses, Conjecture 16. The opening unused c≥0 has no effect on the displayed fixed-offset assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch at n=0 gives 7−2=5, and n=1 and n=2 fall in the second branch. Independent Lean checks verify these values on realized witnesses.",
+      "clause": "signed-residue-difference",
+      "conclusion": "The shifted value minus the base value is 5 on multiples of three and 3 otherwise.",
+      "definitions": "Both values are cast to ℤ before subtraction. The condition n % 3 = 0 is equivalent to 3 dividing n.",
+      "dependencies": "The pinned declaration KimberlingMosesOffsets.conjecture16 is the exact assertion with an equivalent Solution structure. Independently compiled proof adapter and equivalence checks against the frozen Target.lean.",
+      "hypotheses": "The complementary and initial conditions above hold at both offsets.",
+      "nonvacuity": "The same module proves existence at both fixed offsets, and its theorem covers all n and all qualifying solutions.",
+      "quantifiers": "For every qualifying pair of solutions at offsets zero and five, and every n≥0.",
+      "scope_and_credit": "Kimberling and Moses posed Conjecture 16 in 2021. TrureTuring proves it at fixed commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "269adf02d7f0d2555e90c78832bb1206f501e1fb31fc4a8c4dd2f453077df0a9",
+  "repository": "lean4human/L4H-20261208-204230-E8DB-kimberling-moses-conjecture-16",
+  "reviewer_operation": "site-review-mDZB-SPNFn03VrqbRHN56j2XvvE41X7wX8tMVdN5GoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements and the registered Lean target preserve the complementary-sequence definitions, the initial value, the fixed equations and the complete signed difference formula of Conjecture 16. The published paper poses the conjecture and proves the baseline formula in Theorem 3. The fixed TrureTuring module constructs solutions, proves uniqueness and proves the full comparison. Independent compilation of the exact frozen target, pinned module and solution succeeded with the standard axiom closure, and the target and upstream declaration were checked in both directions.",
+  "source_digest": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd",
+  "target_id": "proposition"
+}
