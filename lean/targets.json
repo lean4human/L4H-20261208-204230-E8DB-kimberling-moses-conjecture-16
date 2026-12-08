@@ -24,6 +24,30 @@
           "value": "方程会用到互补数列中下标较大的项。猜想精确描述方程右侧增加五后各项的变化，差值仅由下标模三的余数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=0, n=1 and n=2 branches are explicitly checked on realized solutions. The condition n%3=0 includes zero.",
+        "correspondence": {
+          "conclusion": "For every n≥0, the signed difference âₙ−aₙ is 5 if n≡0 modulo 3 and 3 otherwise.",
+          "correspondence": "The eight fields of Solution represent the defining conditions. The target quantifies over both pairs, instantiates the offsets, and casts both terms to ℤ before subtraction.",
+          "definitions": "§1 p. 2 defines complementary sequences over the positive integers with indices in N₀.",
+          "hypotheses": "Both pairs are strictly increasing complementary enumerations with b₀=1, obeying the two displayed recurrences at offsets zero and five.",
+          "reviewer": "site-review-mDZB-SPNFn03VrqbRHN56j2XvvE41X7wX8tMVdN5GoM",
+          "scope": "Conjecture 16 alone. Conjectures 14 and 15 concern offsets 2 and 3 and different residue values. The example 11 question concerns equality of adjacent-offset differences in an experimental window.",
+          "source_statement": "Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §4, printed p. 12, Conjecture 16."
+        },
+        "dependencies": "Mathlib.Order.Monotone.Basic and the pinned TrureTuring theorem KimberlingMosesOffsets.conjecture16.",
+        "domains": "Functions ℕ→ℕ, with positive values and indices including zero. Differences are in ℤ.",
+        "evidence": {
+          "audit_sha256": "08af2dd689c5d14243309b5c9ef41f45f3940078e40f7f3e33e23a80085bafbd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "269adf02d7f0d2555e90c78832bb1206f501e1fb31fc4a8c4dd2f453077df0a9"
+        },
+        "nonvacuity": "The pinned upstream block construction realizes solutions at offsets 0 and 5, and unique_solution proves their uniqueness.",
+        "preparer": "site-publication-1b930712f7293f0635141d4abd17fdd5f8bb768b",
+        "reviewer": "site-review-mDZB-SPNFn03VrqbRHN56j2XvvE41X7wX8tMVdN5GoM",
+        "source_sha256": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd",
+        "target_digest": "a60e16a915effa1083225cc4ad96c1651b557e415c0ff05cb74485f856459ea1"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "1b930712f7293f0635141d4abd17fdd5f8bb768b",
         "sha256": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a60e16a915effa1083225cc4ad96c1651b557e415c0ff05cb74485f856459ea1"
     }
   }
