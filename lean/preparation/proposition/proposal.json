@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both pairs consist of strictly increasing sequences whose ranges are disjoint and together cover exactly the positive integers.",
+      "id": "complementary-pairs",
+      "lean_fragment": "a_strict : StrictMono a\n  b_strict : StrictMono b\n  a_positive : ∀ n : ℕ, 0 < a n\n  b_positive : ∀ n : ℕ, 0 < b n\n  disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complementary sequences start at $b_0=\\widehat b_0=1$.",
+      "id": "zero-index-and-initial-value",
+      "lean_fragment": "b_zero : b 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=b_{2n}+b_{4n}, \\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+5.",
+      "id": "fixed-offset-equations",
+      "lean_fragment": "equation : ∀ n : ℕ, a n = b (2 * n) + b (4 * n) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat a_n-a_n=\n\\begin{cases}\n5, & n\\equiv 0\\pmod 3,\\\\\n3, & n\\not\\equiv 0\\pmod 3.\n\\end{cases}",
+      "id": "signed-residue-difference",
+      "lean_fragment": "∀ (a b aHat bHat : ℕ → ℕ),\n    KimberlingMosesConjecture16.Solution 0 a b →\n    KimberlingMosesConjecture16.Solution 5 aHat bHat →\n    ∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 5 else 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b930712f7293f0635141d4abd17fdd5f8bb768b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the two increasing complementary enumerations and the signed difference for every index and every qualifying pair.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 16 in their 2021 Journal of Integer Sequences paper. TrureTuring proves it in KimberlingMosesOffsets.conjecture16 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "The conjecture describes the exact index-dependent effect of increasing the offset of the complementary equation from zero to five.",
+      "statement": "Let $(a_n,b_n)$ and $(\\widehat a_n,\\widehat b_n)$ be any two pairs of strictly increasing sequences of positive integers, indexed by $n\\in\\mathbb N_0=\\{0,1,2,\\ldots\\}$. Within each pair the two ranges partition the positive integers, and $b_0=\\widehat b_0=1$. Suppose that for every $n\\in\\mathbb N_0$,\n$$\na_n=b_{2n}+b_{4n}, \\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+5.\n$$\nThe conjecture asserts that for every $n\\in\\mathbb N_0$ the signed difference in $\\mathbb Z$ satisfies\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n5, & n\\equiv 0\\pmod 3,\\\\\n3, & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$",
+      "title": "Kimberling–Moses Conjecture 16 on signed differences at offsets 0 and 5"
+    },
+    "zh": {
+      "contribution": "冻结命题保留两对严格递增互补数列，并对每个下标及任意满足条件的解表达有符号差。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年 Journal of Integer Sequences 论文提出猜想 16。TrureTuring 在固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 KimberlingMosesOffsets.conjecture16 中证明该命题。",
+      "motivation": "该猜想精确描述互补方程的偏移从零增至五时各项的变化。",
+      "statement": "设 $(a_n,b_n)$ 与 $(\\widehat a_n,\\widehat b_n)$ 为任意两对严格递增的正整数数列，下标为 $n\\in\\mathbb N_0=\\{0,1,2,\\ldots\\}$。每对数列的值域构成正整数集的一个划分，且 $b_0=\\widehat b_0=1$。假设对每个 $n\\in\\mathbb N_0$，\n$$\na_n=b_{2n}+b_{4n}, \\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+5.\n$$\n猜想断言，对每个 $n\\in\\mathbb N_0$，在 $\\mathbb Z$ 中取的有符号差满足\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n5, & n\\equiv 0\\pmod 3,\\\\\n3, & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$",
+      "title": "Kimberling–Moses 猜想 16（偏移 0 与 5 的逐项有符号差）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204230-E8DB-kimberling-moses-conjecture-16",
+  "review_scope": {
+    "boundary_cases": "The n=0, n=1 and n=2 branches are explicitly checked on realized solutions. The condition n%3=0 includes zero.",
+    "correspondence": {
+      "conclusion": "For every n≥0, the signed difference âₙ−aₙ is 5 if n≡0 modulo 3 and 3 otherwise.",
+      "correspondence": "The eight fields of Solution represent the defining conditions. The target quantifies over both pairs, instantiates the offsets, and casts both terms to ℤ before subtraction.",
+      "definitions": "§1 p. 2 defines complementary sequences over the positive integers with indices in N₀.",
+      "hypotheses": "Both pairs are strictly increasing complementary enumerations with b₀=1, obeying the two displayed recurrences at offsets zero and five.",
+      "reviewer": "site-review-mDZB-SPNFn03VrqbRHN56j2XvvE41X7wX8tMVdN5GoM",
+      "scope": "Conjecture 16 alone. Conjectures 14 and 15 concern offsets 2 and 3 and different residue values. The example 11 question concerns equality of adjacent-offset differences in an experimental window.",
+      "source_statement": "Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §4, printed p. 12, Conjecture 16."
+    },
+    "dependencies": "Mathlib.Order.Monotone.Basic and the pinned TrureTuring theorem KimberlingMosesOffsets.conjecture16.",
+    "domains": "Functions ℕ→ℕ, with positive values and indices including zero. Differences are in ℤ.",
+    "nonvacuity": "The pinned upstream block construction realizes solutions at offsets 0 and 5, and unique_solution proves their uniqueness.",
+    "preparer": "site-publication-1b930712f7293f0635141d4abd17fdd5f8bb768b",
+    "reviewer": "site-review-mDZB-SPNFn03VrqbRHN56j2XvvE41X7wX8tMVdN5GoM",
+    "source_sha256": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd",
+    "target_digest": "a60e16a915effa1083225cc4ad96c1651b557e415c0ff05cb74485f856459ea1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§4, printed p. 12, Conjecture 16. The complementary sequences are defined in §1, p. 2. The offset family and its initial condition appear in the §4 heading, p. 8.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed Conjecture 16 and determined the offset-zero sequence in Theorem 3. TrureTuring later proved the full signed-difference identity in Lean for every index and every pair of solutions at offsets 0 and 5.",
+    "revision": "1b930712f7293f0635141d4abd17fdd5f8bb768b",
+    "sha256": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd"
+  },
+  "source_digest": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd",
+  "sources": {
+    "README.md": {
+      "sha256": "d69cecd348f35852c8357265d405272e04d60f65897904614b90da21492e4dfd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- A zero-indexed pair of increasing complementary sequences at offset `c`. -/\nstructure KimberlingMosesConjecture16.Solution (c : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_strict : StrictMono a\n  b_strict : StrictMono b\n  a_positive : ∀ n : ℕ, 0 < a n\n  b_positive : ∀ n : ℕ, 0 < b n\n  disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n : ℕ, a n = b (2 * n) + b (4 * n) + c\n\n/-- Conjecture 16 of Kimberling and Moses (2021), §4, printed p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b aHat bHat : ℕ → ℕ),\n    KimberlingMosesConjecture16.Solution 0 a b →\n    KimberlingMosesConjecture16.Solution 5 aHat bHat →\n    ∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 5 else 3\n",
+    "state": "preparing",
+    "target_digest": "a60e16a915effa1083225cc4ad96c1651b557e415c0ff05cb74485f856459ea1"
+  },
+  "target_id": "proposition"
+}
